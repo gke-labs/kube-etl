@@ -49,6 +49,11 @@ jobs:
         with:
           go-version-file: 'go.mod'
 
+      - name: Setup ap
+        uses: gke-labs/gke-labs-infra/actions/setup-ap@8a72d6f18a0e8a1adef93c1d402cc0fac3082107 # ratchet:gke-labs/gke-labs-infra/actions/setup-ap@main
+        with:
+          version: latest
+
       - name: Run ap-lint
         run: ./dev/ci/presubmits/ap-lint
 
@@ -76,6 +81,11 @@ jobs:
         with:
           go-version-file: 'go.mod'
 
+      - name: Setup ap
+        uses: gke-labs/gke-labs-infra/actions/setup-ap@8a72d6f18a0e8a1adef93c1d402cc0fac3082107 # ratchet:gke-labs/gke-labs-infra/actions/setup-ap@main
+        with:
+          version: latest
+
       - name: Run ap-test
         run: ./dev/ci/presubmits/ap-test
 
@@ -102,6 +112,11 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # ratchet:actions/setup-go@v7.1.0
         with:
           go-version-file: 'go.mod'
+
+      - name: Setup ap
+        uses: gke-labs/gke-labs-infra/actions/setup-ap@8a72d6f18a0e8a1adef93c1d402cc0fac3082107 # ratchet:gke-labs/gke-labs-infra/actions/setup-ap@main
+        with:
+          version: latest
 
       - name: Run ap-verify-generate
         run: ./dev/ci/presubmits/ap-verify-generate
