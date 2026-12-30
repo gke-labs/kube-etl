@@ -15,13 +15,16 @@
 #   appended [status, spec.resourceID] rule applied after the full spec would
 #   make SSA drop every other spec field.)
 #
-# IMPORTANT: keep the wildcard rule FIRST. The controller applies every matching
-# rule in order with the same SSA field manager, so a status-only apply that
-# runs after a spec.resourceID rule would drop spec.resourceID again.
+# When multiple rules match an object (for example the wildcard rule and a
+# service-generated-ID rule), the controller unions their syncFields and
+# patches the object once so status-only rules do not drop spec.resourceID
+# under Server-Side Apply.
 #
 # The controller expands the glob using the source cluster's API discovery;
 # globs are only supported for KCC groups with version and kind both set to
-# "*". The '*' values must be quoted in YAML.
+# "*". The "*.cnrm.cloud.google.com" glob skips Config Connector's own system
+# groups (core.cnrm.cloud.google.com and its subgroups such as
+# MultiClusterLease). The '*' values must be quoted in YAML.
 # The source cluster is referenced directly; the controller looks up its
 # endpoint and CA through the GKE API and authenticates with Workload Identity.
 # Placeholders are filled in by render_template in deploy.sh;
